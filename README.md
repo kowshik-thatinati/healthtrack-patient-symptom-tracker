@@ -34,6 +34,17 @@ The application associates symptom entries with a patient ID and provides a chro
 | Persistence | SQLite through SQLAlchemy |
 | Automated tests | Pytest, FastAPI TestClient, HTTPX |
 
+## Demo Videos
+
+### 1. Short Application Demonstration
+Demonstrates the main HealthTrack application functionality.
+
+### 2. Full Technical Screen-Share Demonstration
+Covers the application requirements, API functionality, input validation, error handling, testing, and code walkthrough.
+
+[Watch Full Technical Demonstration](https://youtu.be/V3LC6EDvL7U)
+
+
 ## Architecture
 
 The React application calls the FastAPI JSON API. FastAPI validates request data with Pydantic, uses SQLAlchemy to access SQLite, and returns symptom records or daily aggregates. See [docs/Architecture.md](docs/Architecture.md) for request flows and the architecture diagram.
