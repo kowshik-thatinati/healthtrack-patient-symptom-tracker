@@ -20,9 +20,11 @@ class SymptomCreate(BaseModel):
     @field_validator("timestamp")
     @classmethod
     def validate_timestamp(cls, value: datetime | None) -> datetime | None:
-        if value is not None and value.tzinfo is None:
+        if value is None:
+            return None
+        if value.tzinfo is None:
             return value.replace(tzinfo=timezone.utc)
-        return value
+        return value.astimezone(timezone.utc)
 
 
 class SymptomResponse(BaseModel):

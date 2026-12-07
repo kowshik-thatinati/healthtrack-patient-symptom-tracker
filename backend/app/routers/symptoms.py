@@ -81,18 +81,21 @@ def get_patient_analytics(
         )
 
     # Include today and the previous 29 days.
-    today = datetime.now(timezone.utc).date()
+    now = datetime.now(timezone.utc)
+    today = now.date()
     start_date = today - timedelta(days=29)
 
     # SQLite stores timestamps without timezone information.
     # We use naive UTC values for this database comparison.
     start_timestamp = datetime.combine(start_date, time.min)
+    end_timestamp = now.replace(tzinfo=None)
 
     symptoms = (
         db.query(SymptomLog)
         .filter(
             SymptomLog.patient_id == patient_id,
-            SymptomLog.timestamp >= start_timestamp
+            SymptomLog.timestamp >= start_timestamp,
+            SymptomLog.timestamp <= end_timestamp
         )
         .order_by(SymptomLog.timestamp.asc())
         .all()
